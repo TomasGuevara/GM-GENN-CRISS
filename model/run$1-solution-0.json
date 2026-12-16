@@ -1,0 +1,458 @@
+{
+  "duration":230,
+  "incremental":true,
+  "instances":[
+    {
+      "messages":[
+        
+      ],
+      "skolems":{
+        
+      },
+      "state":0,
+      "values":{
+        "0":{
+          
+        },
+        "1":{
+          
+        },
+        "2":{
+          
+        },
+        "3":{
+          
+        },
+        "4":{
+          
+        },
+        "Amanda$0":{
+          
+        },
+        "Book$0":{
+          
+        },
+        "Bruce$0":{
+          
+        },
+        "Cigarettes$0":{
+          
+        },
+        "CryFor$0":{
+          
+        },
+        "Guitar$0":{
+          
+        },
+        "Junín$0":{
+          
+        },
+        "KillBruce$0":{
+          
+        },
+        "KillSaul$0":{
+          
+        },
+        "Mate$0":{
+          
+        },
+        "Player$0":{
+          
+        },
+        "PlazaSarmiento$0":{
+          
+        },
+        "RaiseTension$0":{
+          
+        },
+        "RunAwayWithAmanda$0":{
+          
+        },
+        "Saul$0":{
+          
+        },
+        "TensionMaximum$0":{
+          
+        },
+        "TensionMedium$0":{
+          
+        },
+        "TensionMinimum$0":{
+          
+        },
+        "VacuumBottle$0":{
+          
+        },
+        "aliveisFalse$0":{
+          
+        },
+        "aliveisTrue$0":{
+          
+        }
+      }
+    },
+    {
+      "messages":[
+        
+      ],
+      "skolems":{
+        
+      },
+      "state":1,
+      "values":{
+        "0":{
+          
+        },
+        "1":{
+          
+        },
+        "2":{
+          
+        },
+        "3":{
+          
+        },
+        "4":{
+          
+        },
+        "Amanda$0":{
+          
+        },
+        "Book$0":{
+          
+        },
+        "Bruce$0":{
+          
+        },
+        "Cigarettes$0":{
+          
+        },
+        "CryFor$0":{
+          
+        },
+        "Guitar$0":{
+          
+        },
+        "Junín$0":{
+          
+        },
+        "KillBruce$0":{
+          
+        },
+        "KillSaul$0":{
+          
+        },
+        "Mate$0":{
+          
+        },
+        "Player$0":{
+          
+        },
+        "PlazaSarmiento$0":{
+          
+        },
+        "RaiseTension$0":{
+          
+        },
+        "RunAwayWithAmanda$0":{
+          
+        },
+        "Saul$0":{
+          
+        },
+        "TensionMaximum$0":{
+          
+        },
+        "TensionMedium$0":{
+          
+        },
+        "TensionMinimum$0":{
+          
+        },
+        "VacuumBottle$0":{
+          
+        },
+        "aliveisFalse$0":{
+          
+        },
+        "aliveisTrue$0":{
+          
+        }
+      }
+    },
+    {
+      "messages":[
+        
+      ],
+      "skolems":{
+        
+      },
+      "state":2,
+      "values":{
+        "0":{
+          
+        },
+        "1":{
+          
+        },
+        "2":{
+          
+        },
+        "3":{
+          
+        },
+        "4":{
+          
+        },
+        "Amanda$0":{
+          
+        },
+        "Book$0":{
+          
+        },
+        "Bruce$0":{
+          
+        },
+        "Cigarettes$0":{
+          
+        },
+        "CryFor$0":{
+          
+        },
+        "Guitar$0":{
+          
+        },
+        "Junín$0":{
+          
+        },
+        "KillBruce$0":{
+          
+        },
+        "KillSaul$0":{
+          
+        },
+        "Mate$0":{
+          
+        },
+        "Player$0":{
+          
+        },
+        "PlazaSarmiento$0":{
+          
+        },
+        "RaiseTension$0":{
+          
+        },
+        "RunAwayWithAmanda$0":{
+          
+        },
+        "Saul$0":{
+          
+        },
+        "TensionMaximum$0":{
+          
+        },
+        "TensionMedium$0":{
+          
+        },
+        "TensionMinimum$0":{
+          
+        },
+        "VacuumBottle$0":{
+          
+        },
+        "aliveisFalse$0":{
+          
+        },
+        "aliveisTrue$0":{
+          
+        }
+      }
+    },
+    {
+      "messages":[
+        
+      ],
+      "skolems":{
+        
+      },
+      "state":3,
+      "values":{
+        "0":{
+          
+        },
+        "1":{
+          
+        },
+        "2":{
+          
+        },
+        "3":{
+          
+        },
+        "4":{
+          
+        },
+        "Amanda$0":{
+          
+        },
+        "Book$0":{
+          
+        },
+        "Bruce$0":{
+          
+        },
+        "Cigarettes$0":{
+          
+        },
+        "CryFor$0":{
+          
+        },
+        "Guitar$0":{
+          
+        },
+        "Junín$0":{
+          
+        },
+        "KillBruce$0":{
+          
+        },
+        "KillSaul$0":{
+          
+        },
+        "Mate$0":{
+          
+        },
+        "Player$0":{
+          
+        },
+        "PlazaSarmiento$0":{
+          
+        },
+        "RaiseTension$0":{
+          
+        },
+        "RunAwayWithAmanda$0":{
+          
+        },
+        "Saul$0":{
+          
+        },
+        "TensionMaximum$0":{
+          
+        },
+        "TensionMedium$0":{
+          
+        },
+        "TensionMinimum$0":{
+          
+        },
+        "VacuumBottle$0":{
+          
+        },
+        "aliveisFalse$0":{
+          
+        },
+        "aliveisTrue$0":{
+          
+        }
+      }
+    },
+    {
+      "messages":[
+        
+      ],
+      "skolems":{
+        
+      },
+      "state":4,
+      "values":{
+        "0":{
+          
+        },
+        "1":{
+          
+        },
+        "2":{
+          
+        },
+        "3":{
+          
+        },
+        "4":{
+          
+        },
+        "Amanda$0":{
+          
+        },
+        "Book$0":{
+          
+        },
+        "Bruce$0":{
+          
+        },
+        "Cigarettes$0":{
+          
+        },
+        "CryFor$0":{
+          
+        },
+        "Guitar$0":{
+          
+        },
+        "Junín$0":{
+          
+        },
+        "KillBruce$0":{
+          
+        },
+        "KillSaul$0":{
+          
+        },
+        "Mate$0":{
+          
+        },
+        "Player$0":{
+          
+        },
+        "PlazaSarmiento$0":{
+          
+        },
+        "RaiseTension$0":{
+          
+        },
+        "RunAwayWithAmanda$0":{
+          
+        },
+        "Saul$0":{
+          
+        },
+        "TensionMaximum$0":{
+          
+        },
+        "TensionMedium$0":{
+          
+        },
+        "TensionMinimum$0":{
+          
+        },
+        "VacuumBottle$0":{
+          
+        },
+        "aliveisFalse$0":{
+          
+        },
+        "aliveisTrue$0":{
+          
+        }
+      }
+    }
+  ],
+  "localtime":"2026-12-04T17:50:14.206647403",
+  "loopstate":-1,
+  "sigs":{
+    
+  },
+  "timezone":"America/Argentina/Cordoba",
+  "utctime":1796417414206
+}
