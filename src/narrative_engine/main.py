@@ -188,12 +188,6 @@ run_away_amanda = Action(
                 path="characters.bruce.attributes.alive",
                 operator=Comparison.EQUAL,
                 value=False
-            ),
-
-            Condition(
-                path="characters.amanda.effect.escaped",
-                operator=Comparison.EQUAL,
-                value=False
             )
         ]
     ),
@@ -212,7 +206,13 @@ run_away_amanda = Action(
         ),
 
         Effect(
-            path="flags.place",
+            path="characters.player.effect.escaped",
+            operation=Operation.SET,
+            value=True
+        ),
+
+        Effect(
+            path="location",
             operation=Operation.SET,
             value="Plaza Sarmiento"
         ),

@@ -11,12 +11,15 @@ from src.narrative_engine.narrative_state.narrativeHistory import NarrativeHisto
 from src.narrative_engine.narrative_rules.assembleNarrativeRules import AssembleNarrativeRules
 from src.narrative_engine.llm.connection import Llama, Gemini
 from src.narrative_engine.llm.narrativeGenerator import NarrativeGenerator
+from src.narrative_engine.alloy_engine.alloyGenerator import AlloyGenerator
+from src.narrative_engine.alloy_engine.alloyConnection import AlloyConnection
 
 LIMIT_DEPHT = 3
-GM_GENN_CRISS_VERSION = "1.2.0"
+GM_GENN_CRISS_VERSION = "1.3.0"
 #llama = Llama("llama3.1:8b")
 gemini = Gemini("gemini-3.8-flash")
 generator = NarrativeGenerator(gemini)
+alloy_conector = AlloyConnection("~/uni/5to/Tesis/Alloy/alloy-6.2.0-linux-amd64/alloy-6.2.0/bin/alloy")
 
 def expand_state(
 	game_mode: Mode,
@@ -62,6 +65,13 @@ def validate_get_action(
 			return True, action
 
 	return False, None
+
+def validate_alloy(
+	alloy_model: str,
+	command: str
+) -> bool:
+	response = alloy_conector.execute(alloy_model, command)
+	return "SAT" == response
 
 def calculate(
 	current_value: float | bool | str,
@@ -212,6 +222,18 @@ def get_available_action(
 
 	return action_list
 
+def get_mode_action(
+	actions: list[Action],
+	game_mode: Mode
+) -> list[Action]:
+	action_list = []
+
+	for action in actions:
+		if action.mode == game_mode:
+			action_list.append(action)
+
+	return action_list
+
 def narrative_dfs(
 	game_mode: Mode,
 	state_id: int,
@@ -256,9 +278,11 @@ def navigate(
 	current_state: NarrativeState = None
 	user_input = ""
 	action_list: list[Action]
+	action_trace: list[Action] = []
 	success:bool
 	story:str
 	rules:str
+	command:str = ""
 	selected_action: Action
 	narrative_history = NarrativeHistory()
 
@@ -276,6 +300,12 @@ def navigate(
 			game_mode = None
 			print("\nThe mode selected is invalid try again:")
 
+	action_availables = get_mode_action(actions, game_mode)
+	alloy_generator = AlloyGenerator(current_state,action_availables)
+	alloy_model = alloy_generator.generate_model()
+	print("\n" + alloy_model)
+	input("\nYour decision is ")
+
 	print("\nThe story do you live next, start like this.")
 	rules = AssembleNarrativeRules.assemble(current_state)
 	story = generator.generate(
@@ -288,31 +318,37 @@ def navigate(
 	while user_input != "Close system":
 		initial_id = graph.add_state(current_state)
 
-		narrative_dfs(
-			game_mode,
-			initial_id,
-			graph,
-			actions,
-			set(),
-			0
-		)
+		#narrative_dfs(
+		#	game_mode,
+		#	initial_id,
+		#	graph,
+		#	actions,
+		#	set(),
+		#	0
+		#)
 
-		action_list = get_available_action(
-			current_state,
-			actions,
-			game_mode
-		)
+		#action_list = get_available_action(
+		#	current_state,
+		#	actions,
+		#	game_mode
+		#)
 
-		for action in action_list:
+		#for action in action_list:
+		for action in action_availables:
 			print("\n" + action.name)
 
 		print("\nClose system")
 		user_input = input("\nYour decision is ")
 
 		if user_input != "Close system":
-			success, selected_action = validate_get_action(action_list, user_input)
+			success, selected_action = validate_get_action(action_availables, user_input)
+
+			if success:
+				command, response_trace = alloy_generator.generate_command(selected_action, action_trace)
+				success = validate_alloy(alloy_model, command)
 			
 			if success:
+				action_trace = response_trace
 				predecessor_state = current_state
 				current_state = apply_action(predecessor_state, selected_action)
 				print("\n And the story continue like this")
@@ -330,30 +366,34 @@ def navigate(
 
 				print("\n"+story)
 
-				print("\n\nBehind Narrative")
-				print("\nNodes")
-				for node, data in graph.graph.nodes(data=True):
-					print(
-					"S" + str(node),
-					"-->",
-					data["state"]
-				)
+				#print("\n\nBehind Narrative")
+				#print("\nNodes")
+				#for node, data in graph.graph.nodes(data=True):
+				#	print(
+				#	"S" + str(node),
+				#	"-->",
+				#	data["state"]
+				#)
 
-				print("\nTransitions")
+				#print("\nTransitions")
 
-				for source, target, data in graph.graph.edges(data=True):
-					print(
-						"S" + str(source),
-						"--",
-						data["action"].name,
-						"-->",
-						"S" + str(target)
-    				)
+				#for source, target, data in graph.graph.edges(data=True):
+				#	print(
+				#		"S" + str(source),
+				#		"--",
+				#		data["action"].name,
+				#		"-->",
+				#		"S" + str(target)
+    			#	)
 
 				print("\n\nYou can do the next actions")
 
 			else:
-				print("\nThe action selected doesn't exist in the actions list mentioned.")
-				print("\nWould you write one of the next options?")
+				if selected_action == None:
+					print("\nThe action selected doesn't exist in the actions list mentioned.")
+					print("\nWould you write one of the next options?")
+				else:
+					print("\nThe selected action cannot be performed at this time.")
+					print("\nWould you write one of the next options?")
 
 	print("\nThank you for use GM-GENN-CRISS " + GM_GENN_CRISS_VERSION + ", have a nice day")
